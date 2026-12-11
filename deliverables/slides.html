@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>สไลด์นำเสนอ NR Mart 2024 (10 นาที)</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans Thai", "Segoe UI", sans-serif; background: #0f172a; color: #0f172a; }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    background: #ffffff;
+    padding: 0.55in 0.7in;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide.cover {
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #0f172a);
+    color: white;
+    justify-content: center;
+  }
+  .tag { font-size: 13pt; font-weight: 700; color: #4f46e5; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .cover .tag { color: #a5b4fc; }
+  h1 { font-size: 36pt; font-weight: 800; line-height: 1.2; }
+  h2 { font-size: 26pt; font-weight: 800; color: #1e293b; margin-bottom: 18px; }
+  .sub { font-size: 16pt; color: #cbd5e1; margin-top: 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; align-items: stretch; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; flex: 1; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+  .box h3 { font-size: 16pt; color: #3730a3; margin-bottom: 10px; }
+  .box ul { padding-left: 20px; font-size: 13.5pt; line-height: 1.65; color: #334155; }
+  .kpi-num { font-size: 32pt; font-weight: 800; color: #4f46e5; }
+  .kpi-num.red { color: #dc2626; }
+  .kpi-num.green { color: #059669; }
+  table { width: 100%; border-collapse: collapse; font-size: 13pt; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #eef2ff; color: #312e81; }
+  .foot { font-size: 11pt; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+  <!-- Slide 1: Cover -->
+  <div class="slide cover">
+    <div class="tag">การแข่งขันทักษะการวิเคราะห์ข้อมูล ระดับ ปวช. (รายการที่ 59)</div>
+    <h1>วิเคราะห์ข้อมูลยอดขาย NR Mart ปี 2024<br/>เพื่อวางแผนงบประมาณปี 2568</h1>
+    <p class="sub">จากข้อมูล POS เก่า 3 ระบบสู่เว็บแดชบอร์ดที่ผู้บริหารใช้ตัดสินใจได้จริง (5 สาขา · 21,052 รายการ)</p>
+  </div>
+
+  <!-- Slide 2: Problem -->
+  <div class="slide">
+    <div>
+      <div class="tag">1. Problem — ปัญหาทางธุรกิจและคุณภาพข้อมูล</div>
+      <h2>ข้อมูลจาก POS เก่า 3 ระบบไม่ผ่านการตรวจสอบ ส่งผลต่อการวางแผนงบปี 2568</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>คำถามสำคัญของผู้บริหาร</h3>
+          <ul>
+            <li>สาขาใดทำกำไรดีสุด และสาขาใดควรปรับปรุง?</li>
+            <li>ยอดขายมีฤดูกาล/ช่วงพีกเมื่อใด?</li>
+            <li>นโยบายส่วนลด (0–20%) คุ้มค่าหรือไม่?</li>
+            <li>ช่องทาง หน้าร้าน / Online / LINE เปลี่ยนไปอย่างไร?</li>
+            <li>ลูกค้ากลุ่มใดควรลงทุนทำการตลาดเพิ่ม?</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>ปัญหาข้อมูลดิบ 4 มิติที่ตรวจพบ</h3>
+          <ul>
+            <li><strong>Completeness:</strong> ราคาต่อหน่วยว่าง 422, ต้นทุนว่าง 2, ช่องทางว่าง 207</li>
+            <li><strong>Accuracy:</strong> จำนวนติดลบ 30, ผิดปกติ 999–1,000 ชิ้น (10), สาขา B06 (12)</li>
+            <li><strong>Consistency:</strong> บิลซ้ำ 68, ส่วนลดทศนิยม 100, สกุลเงิน ฿/บาท 1,123</li>
+            <li><strong>Timeliness:</strong> ปี พ.ศ. ปน ค.ศ. 1,035 บิล และบิลปี 2025 นอกรอบ 15 บิล</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>NR Mart 2024</span><span>หน้า 2 / 7</span></div>
+  </div>
+
+  <!-- Slide 3: Method -->
+  <div class="slide">
+    <div>
+      <div class="tag">2. Method — กระบวนการเตรียมข้อมูลแบบ Dual-Reporting + Flagging</div>
+      <h2>ไม่ลบทิ้งเงียบๆ: แยก Cleaned Core (20,895 แถว) พร้อม Flag ตรวจสอบย้อนกลับได้</h2>
+      <div class="grid3">
+        <div class="box">
+          <h3>มาตรฐานรูปแบบ &amp; หน่วย</h3>
+          <ul>
+            <li>แปลงวันที่ ISO / DD-MM-YYYY / พ.ศ. เป็น ค.ศ. เดียวกัน</li>
+            <li>แก้ส่วนลด 0.05–0.20 → 5%–20%</li>
+            <li>สกัดตัวเลขจาก ฿ / บาท</li>
+            <li>รวมชื่อช่องทาง 13 แบบ → 4 กลุ่ม</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>แยกแยะ Bulk vs Error</h3>
+          <ul>
+            <li>IQR Upper Fence = 6 ชิ้น</li>
+            <li>เก็บยอดขายส่ง 48–120 ชิ้น (29 รายการ) ไว้ใน Core</li>
+            <li>แยกค่าผิดปกติ 999–1,000 ชิ้น (10 รายการ) และจำนวนติดลบ (30)</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>ผลลัพธ์หลังทำความสะอาด</h3>
+          <div class="kpi-num green">99.83%</div>
+          <ul>
+            <li>อัตรา Product FK Match</li>
+            <li>ผ่าน Unit Test 4/4 ข้อ</li>
+            <li>Std ของจำนวนชิ้นลดจาก 21.95 → 3.08</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>NR Mart 2024</span><span>หน้า 3 / 7</span></div>
+  </div>
+
+  <!-- Slide 4: Findings Q1 & Q2 -->
+  <div class="slide">
+    <div>
+      <div class="tag">3. Findings — ผลการวิเคราะห์สาขาและฤดูกาล</div>
+      <h2>B04 โคราชกำไรสูงสุด (39.23%) แต่ B03 ประโคนชัยน่าเป็นห่วง (19.99%)</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>ประสิทธิภาพ 5 สาขา (Cleaned Core)</h3>
+          <table>
+            <thead><tr><th>สาขา</th><th>ยอดขายสุทธิ</th><th>กำไรขั้นต้น</th><th>Margin</th></tr></thead>
+            <tbody>
+              <tr><td>B04 เมืองนครราชสีมา</td><td>548,740 ฿</td><td>215,252 ฿</td><td><strong>39.23%</strong></td></tr>
+              <tr><td>B02 เมืองบุรีรัมย์</td><td>504,541 ฿</td><td>168,213 ฿</td><td>33.34%</td></tr>
+              <tr><td>B01 นางรอง</td><td>426,292 ฿</td><td>131,148 ฿</td><td>30.76%</td></tr>
+              <tr><td>B05 เมืองสุรินทร์</td><td>312,503 ฿</td><td>97,937 ฿</td><td>31.34%</td></tr>
+              <tr><td>B03 ประโคนชัย</td><td>254,561 ฿</td><td>50,877 ฿</td><td style="color:#dc2626"><strong>19.99%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box">
+          <h3>ฤดูกาลและหมวดสินค้าทำเงิน</h3>
+          <ul>
+            <li><strong>พีกสุด:</strong> ธ.ค. (238,273 ฿), ก.ค. (206,327 ฿), เม.ย. (188,483 ฿)</li>
+            <li><strong>ชะลอตัว:</strong> มิ.ย. (140,111 ฿) และ พ.ย. (146,282 ฿)</li>
+            <li><strong>หมวดพระเอก:</strong> ของใช้ส่วนตัว (635,934 ฿, Margin <strong>43.70%</strong>)</li>
+            <li><strong>หมวดดึงคน:</strong> อาหารแห้ง (416,827 ฿, Margin 19.18%)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>NR Mart 2024</span><span>หน้า 4 / 7</span></div>
+  </div>
+
+  <!-- Slide 5: Findings Q3 -->
+  <div class="slide">
+    <div>
+      <div class="tag">3. Findings — นโยบายส่วนลด</div>
+      <h2>ส่วนลด 5% คุ้มค่าที่สุด ส่วนลด 15%–20% ทำลายกำไรโดยไม่เพิ่มยอดซื้อ</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>เปรียบเทียบยอดเฉลี่ยต่อบิล &amp; Margin ตามระดับส่วนลด</h3>
+          <table>
+            <thead><tr><th>ส่วนลด</th><th>จำนวนบิล</th><th>AOV / บิล</th><th>Margin %</th></tr></thead>
+            <tbody>
+              <tr><td>0%</td><td>4,419</td><td>306.03 ฿</td><td>33.15%</td></tr>
+              <tr><td><strong>5%</strong></td><td>1,026</td><td><strong>323.35 ฿</strong></td><td style="color:#059669"><strong>41.23%</strong></td></tr>
+              <tr><td>10%</td><td>851</td><td>268.97 ฿</td><td>26.50%</td></tr>
+              <tr><td>15%</td><td>338</td><td>227.07 ฿</td><td style="color:#dc2626">15.40%</td></tr>
+              <tr><td>20%</td><td>259</td><td>219.64 ฿</td><td style="color:#dc2626"><strong>10.20%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box">
+          <h3>ข้อพิสูจน์ทางสถิติ (Pearson Correlation)</h3>
+          <div class="kpi-num red">r = -0.5591</div>
+          <ul>
+            <li>ส่วนลดสัมพันธ์เชิงลบกับอัตรากำไรขั้นต้นอย่างชัดเจน</li>
+            <li>ส่วนลด vs ยอดซื้อต่อบิล (r = -0.0269) แทบไม่มีผลกระตุ้นยอด</li>
+            <li>ลูกค้าที่ใช้ส่วนลด 20% ซื้อเฉลี่ยเพียง 219.64 บาท (ต่ำกว่าไม่ลด!)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>NR Mart 2024</span><span>หน้า 5 / 7</span></div>
+  </div>
+
+  <!-- Slide 6: Findings Q4 & Q5 -->
+  <div class="slide">
+    <div>
+      <div class="tag">3. Findings — ช่องทางขายและกลุ่มลูกค้า</div>
+      <h2>ช่องทาง LINE เติบโต +1,161% ในปีเดียว และ Non-Member มี Margin สูงสุด 36.60%</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>ช่องทางขายตลอดปี 2024</h3>
+          <div class="kpi-num green">+1,161%</div>
+          <ul>
+            <li><strong>LINE:</strong> พุ่งจาก 5,053 ฿ (ม.ค.) → <strong>63,728 ฿</strong> (ธ.ค.)</li>
+            <li><strong>หน้าร้าน:</strong> ยังเป็นฐานหลัก 1,517,964 ฿ (74.2%)</li>
+            <li><strong>Online:</strong> 193,942 ฿ (Margin 33.12%)</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>กลุ่มลูกค้าเป้าหมาย (Customer Segments)</h3>
+          <ul>
+            <li><strong>Non-Member (35.3% ของยอดรวม):</strong> Margin สูงสุด <strong>36.60%</strong> → โอกาสแปลงเป็นสมาชิก</li>
+            <li><strong>Bronze (854 คน):</strong> ฐานรายได้ใหญ่สุด 830,558 ฿ → กระตุ้นอัปเกรด</li>
+            <li><strong>Gold (117 คน):</strong> AOV สูงสุด <strong>385.24 ฿/บิล</strong> → รักษาฐาน VIP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>NR Mart 2024</span><span>หน้า 6 / 7</span></div>
+  </div>
+
+  <!-- Slide 7: Recommendations -->
+  <div class="slide">
+    <div>
+      <div class="tag">4. Recommendations — แผนปฏิบัติการปี 2568</div>
+      <h2>ข้อเสนอแนะเชิงกลยุทธ์ (ระบุ Action, Owner, Timeline และ Target KPI)</h2>
+      <table>
+        <thead>
+          <tr><th>กลยุทธ์ / Action</th><th>ผู้รับผิดชอบ (Owner)</th><th>ระยะเวลา (Timeline)</th><th>เป้าหมาย (Target KPI)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. ปรับนโยบายส่วนลด:</strong> ยกเลิกส่วนลด 15–20% แบบไร้เงื่อนไข ใช้โปร 5% หรือขั้นต่ำ 500 ฿</td>
+            <td>ฝ่ายการตลาด &amp; ผู้จัดการสาขา</td>
+            <td>ไตรมาส 1/2568 (ทันที)</td>
+            <td>Margin รวมเพิ่มจาก 32.4% → &gt;35%</td>
+          </tr>
+          <tr>
+            <td><strong>2. ฟื้นฟูสาขา B03 ประโคนชัย:</strong> ปรับ Product Mix เพิ่มสัดส่วนของใช้ส่วนตัว</td>
+            <td>ผู้จัดการสาขา B03 &amp; จัดซื้อ</td>
+            <td>ไตรมาส 1–2/2568</td>
+            <td>Margin B03 เพิ่มจาก 19.99% → &gt;28%</td>
+          </tr>
+          <tr>
+            <td><strong>3. ขยายช่องทาง LINE OA:</strong> ทำแคตตาล็อกสั่งด่วน &amp; สะสมแต้มแปลง Non-Member</td>
+            <td>ทีม Digital &amp; พนักงานหน้าร้าน</td>
+            <td>ไตรมาส 1–2/2568</td>
+            <td>สัดส่วนสมาชิกเพิ่ม +20%, ยอด LINE โต 2x</td>
+          </tr>
+          <tr>
+            <td><strong>4. ป้องกันข้อมูลซ้ำที่ POS:</strong> บังคับ ISO Date, Master Dropdown, Validation</td>
+            <td>ฝ่ายไอที (IT)</td>
+            <td>ก่อนปิดงบ Q1/2568</td>
+            <td>Error คุณภาพข้อมูล 4 มิติ &lt; 0.5%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>NR Mart 2024</span><span>หน้า 7 / 7</span></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>คู่มือการใช้งานเว็บไซต์ NR Mart 2024 (1 หน้า)</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans Thai", "Segoe UI", sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 12mm;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e1b4b, #4338ca);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { font-size: 20px; font-weight: 800; }
+  .header p { font-size: 11px; opacity: 0.9; margin-top: 4px; }
+  .badge { background: #10b981; color: white; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; }
+  .card h2 { font-size: 13px; color: #3730a3; margin-bottom: 6px; border-bottom: 2px solid #e0e7ff; padding-bottom: 4px; }
+  .card ul { padding-left: 16px; font-size: 11px; line-height: 1.55; color: #334155; }
+  .full { grid-column: 1 / -1; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+  .kpi { background: #eef2ff; border-radius: 8px; padding: 8px; text-align: center; }
+  .kpi .v { font-size: 14px; font-weight: 800; color: #312e81; }
+  .kpi .l { font-size: 9.5px; color: #475569; }
+  .footer { text-align: center; font-size: 10px; color: #64748b; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>คู่มือการใช้งาน NR Mart 2024 Executive Dashboard</h1>
+      <p>ชุดฝึกซ้อมการแข่งขันทักษะการวิเคราะห์ข้อมูล ระดับ ปวช. (รายการที่ 59) · ตัดยอด 31 ธ.ค. 2024</p>
+    </div>
+    <div class="badge">Quick Guide 1 หน้า</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. การเข้าสู่ระบบ (สำหรับกรรมการ)</h2>
+      <ul>
+        <li>เปิดหน้าเว็บระบบ จะพบหน้าจอเข้าสู่ระบบ (Login)</li>
+        <li>กดปุ่ม <strong>"กรอกบัญชีทดสอบอัตโนมัติ (1-Click Auto-Fill)"</strong></li>
+        <li>อีเมล: <code>judge@nrmart.th</code> · รหัสผ่าน: <code>nrmart2024</code></li>
+        <li>กดปุ่ม <strong>"เข้าสู่แดชบอร์ด"</strong> เพื่อเริ่มใช้งานได้ทันที</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. การสลับดูข้อมูล (Cleaned vs Raw)</h2>
+      <ul>
+        <li>มุมขวาบนมีปุ่มสลับ <strong>Cleaned Core (20,895 แถว)</strong> และ <strong>Raw Data (21,052 แถว)</strong></li>
+        <li><strong>Cleaned Core:</strong> แยกรายการติดลบ (30), ผิดปกติรุนแรง &gt;=500 (10), นอกรอบ 2024 (15) และสาขา B06 (12) ออกแล้ว</li>
+        <li>กดปุ่ม <strong>"ทดสอบ Error"</strong> เพื่อตรวจสอบ Error State และปุ่ม Retry</li>
+      </ul>
+    </div>
+
+    <div class="card full">
+      <h2>3. โครงสร้าง 4 แท็บหลัก (Overview → Detail ภายใน 1–2 คลิก)</h2>
+      <ul>
+        <li><strong>แท็บ 1 ภาพรวม KPI:</strong> ยอดขายสุทธิ (2,046,635 บาท), กำไรขั้นต้น (663,426 บาท, 32.42%), กราฟสาขาและฤดูกาลรายเดือน พร้อมคำอธิบาย <em>What → So What → Now What</em></li>
+        <li><strong>แท็บ 2 สาขา &amp; ฤดูกาล:</strong> ตารางเทียบ 5 สาขา (B04 ดีสุด 39.23%, B03 ต่ำสุด 19.99%) และยอดขายตาม 6 หมวดสินค้า</li>
+        <li><strong>แท็บ 3 ส่วนลด · ช่องทาง · ลูกค้า:</strong> วิเคราะห์ส่วนลด 0–20% (5% คุ้มสุด, 15–20% ขาดทุน), ช่องทาง LINE โต +1,161% และกลุ่มสมาชิก</li>
+        <li><strong>แท็บ 4 คุณภาพข้อมูล 4 มิติ &amp; ดาวน์โหลด:</strong> สรุป Completeness, Accuracy, Consistency, Timeliness และปุ่มดาวน์โหลด CSV ฉบับเต็ม</li>
+      </ul>
+      <div class="kpi-row">
+        <div class="kpi"><div class="v">2.05M ฿</div><div class="l">ยอดขายสุทธิ Core</div></div>
+        <div class="kpi"><div class="v">32.42%</div><div class="l">อัตรากำไรขั้นต้น</div></div>
+        <div class="kpi"><div class="v">99.83%</div><div class="l">Product FK Match</div></div>
+        <div class="kpi"><div class="v">+1,161%</div><div class="l">การเติบโตช่องทาง LINE</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. ตัวกรอง ค้นหา และส่งออก CSV</h2>
+      <ul>
+        <li>กรองได้พร้อมกัน 4 มิติ: <strong>สาขา, ช่องทาง, หมวดสินค้า, เดือน</strong></li>
+        <li>พิมพ์คำค้นหาในช่อง Search เพื่อกรองแบบเรียลไทม์</li>
+        <li>หากไม่พบข้อมูล ระบบจะแสดง <strong>Empty State</strong> พร้อมปุ่มล้างตัวกรอง</li>
+        <li>กด <strong>"ส่งออก CSV"</strong> มุมขวาบนเพื่อโหลดข้อมูลตามตัวกรอง</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. การรันแบบออฟไลน์ (Offline Fallback)</h2>
+      <ul>
+        <li>หากไม่มีอินเทอร์เน็ต สามารถรันไฟล์ <code>run_local.bat</code> (Windows)</li>
+        <li>หรือรัน <code>scripts/run_local.ps1</code> เพื่อเปิดเซิร์ฟเวอร์ที่ <code>http://localhost:3000</code></li>
+        <li>ไฟล์ข้อมูล CSV ที่ทำความสะอาดแล้วเก็บอยู่ใน <code>data/cleaned/</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    NR Mart 2024 Data Analytics Project · เอกสารประกอบการแข่งขันระดับ ปวช. (รายการที่ 59)
+  </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-10T23:45:36.631801",
+  "tables": {
+    "branches": {
+      "raw_rows": 5,
+      "cleaned_rows": 5
+    },
+    "products": {
+      "raw_rows": 62,
+      "cleaned_rows": 60,
+      "duplicates_removed": 2,
+      "cost_imputed_count": 2
+    },
+    "customers": {
+      "raw_rows": 1520,
+      "cleaned_rows": 1520,
+      "gender_missing": 90,
+      "birth_date_be_count": 301,
+      "invalid_birth_date_count": 15
+    },
+    "orders": {
+      "raw_rows": 6989,
+      "cleaned_rows": 6921,
+      "duplicates_removed": 68,
+      "datetime_be_count": 1035,
+      "out_of_cutoff_count": 15,
+      "discount_unit_fixed_count": 100,
+      "channel_missing_count": 207,
+      "orphan_branch_count": 12,
+      "non_member_orders": 2359,
+      "orphan_customer_orders": 40
+    },
+    "order_items": {
+      "raw_rows": 21052,
+      "cleaned_core_rows": 20895,
+      "negative_qty_count": 30,
+      "iqr_outlier_qty_count": 39,
+      "zscore_outlier_qty_count": 28,
+      "extreme_qty_error_count": 10,
+      "bulk_qty_kept_count": 29,
+      "price_dirty_str_count": 1123,
+      "price_missing_count": 422,
+      "price_imputed_count": 419,
+      "orphan_product_rows": 35,
+      "orphan_order_rows": 0,
+      "qty_iqr_bounds": {
+        "q1": 1.0,
+        "q3": 3.0,
+        "iqr": 2.0,
+        "upper_fence": 6.0
+      },
+      "qty_zscore_stats": {
+        "mean": 2.5826,
+        "std": 21.9631
+      }
+    }
+  },
+  "quality_4d": {
+    "completeness": {
+      "orders_missing_customer_id_walkin": 2359,
+      "orders_missing_channel": 207,
+      "order_items_missing_unit_price": 422,
+      "products_missing_cost_price": 2,
+      "customers_missing_gender": 90
+    },
+    "accuracy": {
+      "order_items_negative_qty": 30,
+      "order_items_extreme_qty_ge_500": 10,
+      "customers_invalid_birth_date": 15,
+      "orders_orphan_branch_code": 12,
+      "orders_orphan_customer_id": 40,
+      "order_items_orphan_product_id": 35
+    },
+    "consistency": {
+      "orders_duplicate_ids_removed": 68,
+      "products_duplicate_ids_removed": 2,
+      "orders_discount_decimal_vs_pct_fixed": 100,
+      "orders_channel_variants_normalized": 1701,
+      "order_items_dirty_currency_strings_cleaned": 1123,
+      "customers_gender_variants_normalized": 724,
+      "customers_province_variants_normalized": 143
+    },
+    "timeliness": {
+      "orders_buddhist_era_dates_converted": 1035,
+      "customers_buddhist_era_birthdates_converted": 301,
+      "orders_out_of_2024_cutoff": 15
+    }
+  }
+}
