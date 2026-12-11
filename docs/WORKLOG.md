@@ -32,3 +32,10 @@
 - อัปเกรด `scripts/02_eda_and_aggregate.py`: เพิ่ม Histogram 2 ตัวแปร (`net_amount`, `qty`), Correlation Matrix, Scatter Sample และ Stratified Facet (`เพศ × ช่วงอายุ`)
 - อัปเกรด `web/src/app/page.tsx`: เพิ่ม Breadcrumb Navigation, Live Performance Telemetry (`TTI` & `Filter ms`), แท็บที่ 4 (Histogram, Boxplot Quantiles, Correlation Matrix & Scatter, เพศ×ช่วงอายุ), กราฟ Missing Pattern, ตาราง Data Dictionary และปุ่มพิมพ์/PDF
 - บันทึก `docs/performance_benchmark.md`
+
+### Step 9: Deploy ขึ้น Vercel Production
+- **Production URL:** https://out-xi-black.vercel.app
+- **Deployment URL:** https://out-iuo4dp6rq-nrt6.vercel.app
+- **Inspector URL:** https://vercel.com/nrt6/out/8X994CribwTuaKPPTzuUbMEj92ec
+- **บัญชีทดสอบบนเว็บ:** `judge@nrmart.th` / `nrmart2024` (มีปุ่ม 1-Click Auto-Fill)
+- **หมายเหตุ:** โปรเจกต์เปิด `vercel_authentication` อยู่ — หากต้องการให้กรรมการเข้าได้โดยไม่ต้องล็อกอินบัญชี Vercel ให้ปิดได้ที่ `Project Settings → Deployment Protection`
