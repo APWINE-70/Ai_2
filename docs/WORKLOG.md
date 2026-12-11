@@ -26,3 +26,9 @@
 
 ### Step 7: ถอดความเกณฑ์กติกา `ปวช. AI.pdf` (15 หน้า) เป็น `.md`
 - อ่านและถอดความ `C:\adisak\ปวช. AI.pdf` ทั้ง 15 หน้า (ข้อ 1–6 และ Rubric Score Table 3.5.1–3.5.8) ลงใน `docs/ปวช._AI.md` ครบถ้วนตรงตามต้นฉบับ
+
+### Step 8: อัปเกรดระบบและแดชบอร์ดให้ครบเกณฑ์ 100/100 ตาม `ปวช._AI.md`
+- อัปเกรด `scripts/01_prepare_data.py`: แปลงหน่วย `products.size` (`kg`→`g`, `L`→`ml`), แทนค่าว่าง `customer_id` ด้วย `Non-Member`, คำนวณ `%missing/column` และสร้าง `data/sample/*_sample.csv` (ผ่าน `test_data_invariants.py` 5/5 tests)
+- อัปเกรด `scripts/02_eda_and_aggregate.py`: เพิ่ม Histogram 2 ตัวแปร (`net_amount`, `qty`), Correlation Matrix, Scatter Sample และ Stratified Facet (`เพศ × ช่วงอายุ`)
+- อัปเกรด `web/src/app/page.tsx`: เพิ่ม Breadcrumb Navigation, Live Performance Telemetry (`TTI` & `Filter ms`), แท็บที่ 4 (Histogram, Boxplot Quantiles, Correlation Matrix & Scatter, เพศ×ช่วงอายุ), กราฟ Missing Pattern, ตาราง Data Dictionary และปุ่มพิมพ์/PDF
+- บันทึก `docs/performance_benchmark.md`

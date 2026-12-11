@@ -71,8 +71,25 @@ def main():
     df["category"] = df["product_id"].map(lambda x: prod_map.get(x, {}).get("category", "ไม่ระบุ"))
     df["product_name"] = df["product_id"].map(lambda x: prod_map.get(x, {}).get("product_name", x))
     df["member_tier"] = df["customer_id"].map(
-        lambda x: cust_map.get(x, {}).get("member_tier", "Non-Member") if pd.notna(x) and x != "" else "Non-Member"
+        lambda x: cust_map.get(x, {}).get("member_tier", "Non-Member") if pd.notna(x) and x != "" and x != "Non-Member" else "Non-Member"
     )
+    df["gender"] = df["customer_id"].map(
+        lambda x: cust_map.get(x, {}).get("gender", "Unknown") if pd.notna(x) and x != "" and x != "Non-Member" else "Unknown"
+    )
+    def map_age_group(cid):
+        age = cust_map.get(cid, {}).get("age_2024", np.nan) if pd.notna(cid) and cid != "" and cid != "Non-Member" else np.nan
+        if pd.isna(age):
+            return "Unknown"
+        if age < 25:
+            return "<25"
+        if age < 35:
+            return "25-34"
+        if age < 45:
+            return "35-44"
+        if age < 55:
+            return "45-54"
+        return "55+"
+    df["age_group"] = df["customer_id"].map(map_age_group)
     df["month"] = df["month"].fillna("Unknown")
 
     core = df[df["is_cleaned_core"] == True].copy()
@@ -203,11 +220,62 @@ def main():
         .head(15)
     )
 
-    # Correlations
+    # Correlations & Matrix
+    order_level["margin_pct"] = np.where(order_level["net_sales"] > 0, order_level["gross_profit"] / order_level["net_sales"] * 100.0, 0.0)
     corr_disc_net = round(float(order_level["discount_pct"].corr(order_level["net_sales"])), 4)
-    corr_disc_margin = round(float(order_level["discount_pct"].corr(order_level["gross_profit"] / order_level["net_sales"])), 4)
+    corr_disc_margin = round(float(order_level["discount_pct"].corr(order_level["margin_pct"])), 4)
     corr_disc_qty = round(float(order_level["discount_pct"].corr(order_level["qty"])), 4)
     corr_area_sales = round(float(branch_perf["floor_area_sqm"].corr(branch_perf["net_sales"])), 4)
+
+    corr_cols = ["discount_pct", "qty", "net_sales", "gross_profit", "margin_pct"]
+    corr_mat_df = order_level[corr_cols].corr().round(3)
+    correlation_matrix = [
+        {"var": col, **{c2: float(corr_mat_df.loc[col, c2]) for c2 in corr_cols}}
+        for col in corr_cols
+    ]
+    scatter_sample = (
+        order_level.sample(n=min(200, len(order_level)), random_state=42)[["discount_pct", "margin_pct", "net_sales"]]
+        .round(2)
+        .to_dict(orient="records")
+    )
+
+    # Histograms (2 key variables: net_amount & qty_num)
+    net_bins = [0, 50, 100, 200, 500, 100000]
+    net_labels = ["0-50", "51-100", "101-200", "201-500", ">500"]
+    core_net_cat = pd.cut(core["net_amount"], bins=net_bins, labels=net_labels, include_lowest=True)
+    net_hist = [
+        {"bin": lbl, "count": int((core_net_cat == lbl).sum())}
+        for lbl in net_labels
+    ]
+
+    qty_labels = ["1", "2", "3", "4", "5+"]
+    qty_hist = [
+        {"bin": "1", "count": int((core["qty_num"] == 1).sum())},
+        {"bin": "2", "count": int((core["qty_num"] == 2).sum())},
+        {"bin": "3", "count": int((core["qty_num"] == 3).sum())},
+        {"bin": "4", "count": int((core["qty_num"] == 4).sum())},
+        {"bin": "5+", "count": int((core["qty_num"] >= 5).sum())},
+    ]
+
+    # Stratified Facet: Gender x Age Group (Members with known gender & age)
+    mem_core = core[core["gender"].isin(["M", "F"]) & (core["age_group"] != "Unknown")].copy()
+    ga_grouped = (
+        mem_core.groupby(["age_group", "gender"])
+        .agg(net_sales=("net_amount", "sum"), orders=("order_id", "nunique"))
+        .reset_index()
+    )
+    age_order = ["<25", "25-34", "35-44", "45-54", "55+"]
+    ga_pivot = []
+    for ag in age_order:
+        sub_m = ga_grouped[(ga_grouped["age_group"] == ag) & (ga_grouped["gender"] == "M")]
+        sub_f = ga_grouped[(ga_grouped["age_group"] == ag) & (ga_grouped["gender"] == "F")]
+        ga_pivot.append({
+            "age_group": ag,
+            "M_sales": round(float(sub_m["net_sales"].sum()), 2),
+            "F_sales": round(float(sub_f["net_sales"].sum()), 2),
+            "M_orders": int(sub_m["orders"].sum()),
+            "F_orders": int(sub_f["orders"].sum()),
+        })
 
     # Compact OLAP Cube (4 dims: month, branch_code, channel, category) to keep JSON < 500 KB
     cube_rows = []
@@ -249,6 +317,13 @@ def main():
             "discount_vs_qty": corr_disc_qty,
             "branch_area_vs_sales": corr_area_sales,
         },
+        "correlation_matrix": correlation_matrix,
+        "scatter_discount_margin": scatter_sample,
+        "histograms": {
+            "net_amount": net_hist,
+            "qty": qty_hist,
+        },
+        "gender_age_facet": ga_pivot,
         "branch_perf": branch_perf.round(2).to_dict(orient="records"),
         "monthly": monthly.round(2).to_dict(orient="records"),
         "cat_monthly": cat_monthly.round(2).to_dict(orient="records"),

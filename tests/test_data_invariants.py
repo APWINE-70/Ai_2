@@ -57,6 +57,14 @@ class TestDataInvariants(unittest.TestCase):
     def test_audit_log_exists_and_has_4d(self):
         for dim in ["completeness", "accuracy", "consistency", "timeliness"]:
             self.assertIn(dim, self.audit["quality_4d"])
+        self.assertIn("missing_pattern_raw", self.audit)
+
+    def test_unit_standardization_and_samples(self):
+        self.assertFalse(self.products["size_std_unit"].isin(["kg", "L", "l"]).any())
+        self.assertTrue((self.orders["customer_id"] != "").all())
+        sample_dir = os.path.join(BASE_DIR, "data", "sample")
+        for fn in ["branches_sample.csv", "products_sample.csv", "customers_sample.csv", "orders_sample.csv", "order_items_sample.csv"]:
+            self.assertTrue(os.path.exists(os.path.join(sample_dir, fn)))
 
 
 if __name__ == "__main__":

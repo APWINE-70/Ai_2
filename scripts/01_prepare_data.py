@@ -17,7 +17,24 @@ import pandas as pd
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
 CLEAN_DIR = os.path.join(BASE_DIR, "data", "cleaned")
+SAMPLE_DIR = os.path.join(BASE_DIR, "data", "sample")
 os.makedirs(CLEAN_DIR, exist_ok=True)
+os.makedirs(SAMPLE_DIR, exist_ok=True)
+
+
+def parse_size(val: str):
+    """Standardize product size units: kg->g, L->ml."""
+    s = str(val).strip()
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*(kg|g|l|ml|.*)$", s, flags=re.IGNORECASE)
+    if not m:
+        return np.nan, s
+    num = float(m.group(1))
+    unit = m.group(2).strip().lower()
+    if unit == "kg":
+        return round(num * 1000.0, 2), "g"
+    if unit == "l":
+        return round(num * 1000.0, 2), "ml"
+    return num, unit if unit else "unit"
 
 
 def parse_mixed_datetime(val: str):
@@ -120,6 +137,9 @@ def main():
     }
     products["category_raw"] = products["category"]
     products["category"] = products["category"].map(lambda x: cat_map.get(x, x))
+    size_parsed = [parse_size(v) for v in products["size"]]
+    products["size_std_value"] = [x[0] for x in size_parsed]
+    products["size_std_unit"] = [x[1] for x in size_parsed]
     products["list_price"] = pd.to_numeric(products["list_price"], errors="coerce")
     products["cost_price"] = pd.to_numeric(products["cost_price"], errors="coerce")
 
@@ -232,6 +252,7 @@ def main():
     orders["is_orphan_branch"] = ~orders["branch_code"].isin(valid_branches)
     orders["is_member"] = orders["customer_id"] != ""
     orders["is_orphan_customer"] = orders["is_member"] & (~orders["customer_id"].isin(valid_customers))
+    orders["customer_id"] = orders["customer_id"].replace("", "Non-Member")
 
     dup_orders_count = int(orders.duplicated(subset=["order_id"], keep="first").sum())
     orders = orders.drop_duplicates(subset=["order_id"], keep="first").reset_index(drop=True)
@@ -365,7 +386,23 @@ def main():
         },
     }
 
-    # Save cleaned tables (CSV & Parquet)
+    # Missing % per column in raw tables (for Missing Pattern Visual)
+    raw_missing_list = []
+    for tname in ["branches", "products", "customers", "orders", "order_items"]:
+        rdf = pd.read_csv(os.path.join(RAW_DIR, f"{tname}.csv"), dtype=str, keep_default_na=False)
+        for col in rdf.columns:
+            miss_cnt = int((rdf[col].str.strip() == "").sum())
+            if miss_cnt > 0:
+                raw_missing_list.append({
+                    "table": tname,
+                    "column": col,
+                    "missing_count": miss_cnt,
+                    "total_rows": len(rdf),
+                    "missing_pct": round(miss_cnt / len(rdf) * 100.0, 2),
+                })
+    audit["missing_pattern_raw"] = sorted(raw_missing_list, key=lambda x: x["missing_pct"], reverse=True)
+
+    # Save cleaned tables (CSV & Parquet) + 100-row sample CSVs
     for name, df in [
         ("branches", branches),
         ("products", products),
@@ -375,6 +412,7 @@ def main():
     ]:
         df.to_csv(os.path.join(CLEAN_DIR, f"{name}.csv"), index=False, encoding="utf-8-sig")
         df.to_parquet(os.path.join(CLEAN_DIR, f"{name}.parquet"), index=False)
+        df.head(100).to_csv(os.path.join(SAMPLE_DIR, f"{name}_sample.csv"), index=False, encoding="utf-8-sig")
 
     with open(os.path.join(BASE_DIR, "data", "audit_log.json"), "w", encoding="utf-8") as f:
         json.dump(audit, f, ensure_ascii=False, indent=2)

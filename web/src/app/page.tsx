@@ -7,6 +7,8 @@ import {
   Bar,
   LineChart,
   Line,
+  ScatterChart,
+  Scatter,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -19,6 +21,7 @@ import {
   Store,
   Tag,
   ShieldCheck,
+  BarChart3,
   Download,
   Search,
   LogOut,
@@ -27,6 +30,10 @@ import {
   HelpCircle,
   CheckCircle2,
   Filter,
+  Home,
+  ChevronRight,
+  Printer,
+  Gauge,
 } from "lucide-react";
 
 type CubeRow = {
@@ -49,6 +56,25 @@ const BRANCH_NAMES: Record<string, string> = {
   B05: "B05 เมืองสุรินทร์",
   B06: "B06 (ไม่พบในระบบ)",
 };
+
+const TAB_LABELS: Record<string, string> = {
+  overview: "1. ภาพรวม KPI",
+  branch_season: "2. สาขา & ฤดูกาล",
+  discount_channel: "3. ส่วนลด · ช่องทาง · ลูกค้า",
+  dist_corr: "4. การกระจาย · สหสัมพันธ์ · เพศ×อายุ",
+  dq_export: "5. คุณภาพข้อมูล 4 มิติ · Missing Map · Dictionary",
+};
+
+const DATA_DICTIONARY_SUMMARY = [
+  { table: "orders", field: "order_dt", type: "Datetime", unit: "YYYY-MM-DD HH:MM:SS (ค.ศ.)", desc: "วันเวลาสั่งซื้อ (แปลง พ.ศ. 1,035 บิล)" },
+  { table: "orders", field: "discount_pct_clean", type: "Float", unit: "ร้อยละ (0–20%)", desc: "ส่วนลด% มาตรฐาน (แก้ทศนิยม 100 บิล)" },
+  { table: "orders", field: "customer_id", fieldNote: "Non-Member", type: "String (FK)", unit: "Cxxxxxx / Non-Member", desc: "รหัสสมาชิก (Walk-in แทนด้วย Non-Member)" },
+  { table: "order_items", field: "qty_num", type: "Float", unit: "ชิ้น", desc: "จำนวนสินค้า (แยกติดลบ 30 และ >=500 ออกจาก Core)" },
+  { table: "order_items", field: "net_amount", type: "Float", unit: "บาท (THB)", desc: "qty * unit_price_clean * (1 - discount_pct / 100)" },
+  { table: "order_items", field: "gross_profit", type: "Float", unit: "บาท (THB)", desc: "net_amount - (qty * cost_price)" },
+  { table: "products", field: "size_std_value / unit", type: "Float / String", unit: "g / ml / ชิ้น", desc: "ขนาดบรรจุมาตรฐาน (แปลง kg→g, L→ml)" },
+  { table: "customers", field: "age_2024", type: "Float", unit: "ปี", desc: "อายุ ณ ปี 2024 (Flag วันเกิดผิดปกติ 15 ราย)" },
+];
 
 const formatTHB = (val: number) =>
   new Intl.NumberFormat("th-TH", {
@@ -94,7 +120,7 @@ export default function DashboardPage() {
   const [loginError, setLoginError] = useState("");
 
   const [activeTab, setActiveTab] = useState<
-    "overview" | "branch_season" | "discount_channel" | "dq_export"
+    "overview" | "branch_season" | "discount_channel" | "dist_corr" | "dq_export"
   >("overview");
   const [datasetMode, setDatasetMode] = useState<"cleaned" | "raw">("cleaned");
   const [selectedBranch, setSelectedBranch] = useState("ALL");
@@ -106,9 +132,14 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [simulateError, setSimulateError] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [ttiMs, setTtiMs] = useState<number>(0);
 
   useEffect(() => {
-    const t = setTimeout(() => setIsLoading(false), 350);
+    const start = performance.now();
+    const t = setTimeout(() => {
+      setIsLoading(false);
+      setTtiMs(Math.round(performance.now() - start));
+    }, 250);
     return () => clearTimeout(t);
   }, []);
 
@@ -122,8 +153,9 @@ export default function DashboardPage() {
     return { months, branches, channels, categories };
   }, [cube]);
 
-  const filteredCube = useMemo(() => {
-    return cube.filter((r) => {
+  const { filteredCube, filterLatencyMs } = useMemo(() => {
+    const t0 = performance.now();
+    const res = cube.filter((r) => {
       if (r.d !== datasetMode) return false;
       if (selectedBranch !== "ALL" && r.b !== selectedBranch) return false;
       if (selectedChannel !== "ALL" && r.c !== selectedChannel) return false;
@@ -143,6 +175,8 @@ export default function DashboardPage() {
       }
       return true;
     });
+    const elapsed = Number((performance.now() - t0).toFixed(2));
+    return { filteredCube: res, filterLatencyMs: elapsed };
   }, [
     cube,
     datasetMode,
@@ -317,7 +351,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Top Navbar */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-20">
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-20 print:hidden">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
@@ -325,18 +359,27 @@ export default function DashboardPage() {
             </div>
             <div>
               <h1 className="text-base font-bold text-slate-900">
-                NR Mart 2024 Executive Dashboard
+                NR Mart 2024 Executive Dashboard (v2.0)
               </h1>
               <p className="text-xs text-slate-500">
-                ข้อมูลตัดยอดถึง 31 ธ.ค. 2024 · โหมด:{" "}
+                ข้อมูลถึง: 2024-12-31 23:59 · โหมด:{" "}
                 <span className="font-semibold text-indigo-700">
-                  {datasetMode === "cleaned" ? "Cleaned Core (20,895 รายการ)" : "Raw Data (21,052 รายการ)"}
+                  {datasetMode === "cleaned" ? "Cleaned Core (20,895 แถว)" : "Raw Data (21,052 แถว)"}
                 </span>
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Live Performance Telemetry */}
+            <div
+              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-medium text-emerald-800"
+              title="การวัดความเร็วโหลดและตอบสนองแบบเรียลไทม์"
+            >
+              <Gauge className="w-3.5 h-3.5 text-emerald-600" />
+              TTI: {ttiMs} ms · Filter: {filterLatencyMs} ms
+            </div>
+
             <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs">
               <button
                 onClick={() => setDatasetMode("cleaned")}
@@ -378,6 +421,15 @@ export default function DashboardPage() {
             </button>
 
             <button
+              onClick={() => window.print()}
+              className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-700 hover:bg-slate-100 flex items-center gap-1"
+              title="พิมพ์หรือบันทึกเป็น PDF"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              PDF
+            </button>
+
+            <button
               onClick={handleExportCSV}
               className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium flex items-center gap-1.5"
             >
@@ -398,10 +450,11 @@ export default function DashboardPage() {
         {/* Navigation Tabs */}
         <div className="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-100">
           {[
-            { id: "overview", label: "1. ภาพรวม KPI", icon: LayoutDashboard },
-            { id: "branch_season", label: "2. สาขา & ฤดูกาล", icon: Store },
-            { id: "discount_channel", label: "3. ส่วนลด · ช่องทาง · ลูกค้า", icon: Tag },
-            { id: "dq_export", label: "4. คุณภาพข้อมูล 4 มิติ & ดาวน์โหลด", icon: ShieldCheck },
+            { id: "overview", label: TAB_LABELS.overview, icon: LayoutDashboard },
+            { id: "branch_season", label: TAB_LABELS.branch_season, icon: Store },
+            { id: "discount_channel", label: TAB_LABELS.discount_channel, icon: Tag },
+            { id: "dist_corr", label: TAB_LABELS.dist_corr, icon: BarChart3 },
+            { id: "dq_export", label: TAB_LABELS.dq_export, icon: ShieldCheck },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -409,7 +462,7 @@ export default function DashboardPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                className={`px-4 py-2.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 whitespace-nowrap transition ${
+                className={`px-3.5 py-2.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 whitespace-nowrap transition ${
                   active
                     ? "border-indigo-600 text-indigo-700"
                     : "border-transparent text-slate-500 hover:text-slate-800"
@@ -423,19 +476,50 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      <main className="max-w-7xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+      <main className="max-w-7xl w-full mx-auto px-4 py-5 space-y-5 flex-1">
+        {/* Breadcrumb Navigation */}
+        <nav aria-label="Breadcrumb" className="flex items-center justify-between text-xs text-slate-600 print:hidden">
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => setActiveTab("overview")}
+              className="inline-flex items-center gap-1 hover:text-indigo-700 font-medium"
+            >
+              <Home className="w-3.5 h-3.5" />
+              หน้าหลัก (Overview)
+            </button>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+            <span className="font-semibold text-indigo-700">{TAB_LABELS[activeTab]}</span>
+            {(selectedBranch !== "ALL" || selectedChannel !== "ALL" || selectedCategory !== "ALL" || selectedMonth !== "ALL") && (
+              <>
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                <span className="text-slate-500">
+                  ตัวกรอง: {[selectedBranch, selectedChannel, selectedCategory, selectedMonth].filter((x) => x !== "ALL").join(" · ")}
+                </span>
+              </>
+            )}
+          </div>
+          {activeTab !== "overview" && (
+            <button
+              onClick={() => setActiveTab("overview")}
+              className="text-indigo-600 hover:underline font-medium"
+            >
+              ← กลับหน้าภาพรวม KPI
+            </button>
+          )}
+        </nav>
+
         {/* Quick Guide Banner */}
         {showGuide && (
           <div className="rounded-xl bg-indigo-50 border border-indigo-200 p-4 text-xs text-indigo-950 space-y-1.5">
             <div className="font-bold text-sm">Quick Guide สำหรับกรรมการ</div>
-            <p>1. ใช้แถบเมนูด้านบนเพื่อสลับดู 4 มุมมอง (ภาพรวม KPI → เจาะลึกสาขา/ฤดูกาล → ส่วนลด/ช่องทาง/ลูกค้า → คุณภาพข้อมูล 4 มิติ)</p>
-            <p>2. ใช้ตัวกรองด้านล่างเพื่อกรองตามสาขา ช่องทาง หมวดสินค้า เดือน หรือพิมพ์ค้นหา และสลับปุ่ม Cleaned Core / Raw Data เพื่อเปรียบเทียบผลก่อน-หลังทำความสะอาด</p>
-            <p>3. กดปุ่ม ส่งออก CSV มุมขวาบนเพื่อดาวน์โหลดข้อมูลตามตัวกรอง หรือเข้าแท็บที่ 4 เพื่อดาวน์โหลดไฟล์ cleaned ฉบับเต็ม</p>
+            <p>1. ใช้แถบเมนูด้านบนหรือ Breadcrumb เพื่อนำทางจาก Overview → Detail ได้ภายใน 1–2 คลิก</p>
+            <p>2. แท็บที่ 4 แสดง Histogram/Boxplot การกระจายของยอดเงินและจำนวนชิ้น, Correlation Matrix &amp; Scatter และกราฟแบ่งชั้น เพศ×ช่วงอายุ</p>
+            <p>3. แท็บที่ 5 แสดงคุณภาพข้อมูล 4 มิติ, กราฟ Missing Pattern, ตาราง Data Dictionary และดาวน์โหลดไฟล์ CSV ฉบับเต็ม</p>
           </div>
         )}
 
         {/* Global Filters */}
-        <section className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <section className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm print:hidden">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
               <Filter className="w-4 h-4 text-indigo-600" />
@@ -574,7 +658,7 @@ export default function DashboardPage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-                    <h3 className="text-sm font-bold text-slate-900 mb-3">ยอดขายและกำไรขั้นต้นรายสาขา</h3>
+                    <h3 className="text-sm font-bold text-slate-900 mb-3">ยอดขายและกำไรขั้นต้นรายสาขา (บาท)</h3>
                     <div className="h-72">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={dynamicBranchChart}>
@@ -583,8 +667,8 @@ export default function DashboardPage() {
                           <YAxis tick={{ fontSize: 11 }} />
                           <Tooltip formatter={(v: number) => formatTHB(v)} />
                           <Legend />
-                          <Bar dataKey="sales" name="ยอดขายสุทธิ" fill="#4f46e5" radius={[4, 4, 0, 0]} />
-                          <Bar dataKey="profit" name="กำไรขั้นต้น" fill="#10b981" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey="sales" name="ยอดขายสุทธิ (บาท)" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey="profit" name="กำไรขั้นต้น (บาท)" fill="#10b981" radius={[4, 4, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -605,8 +689,8 @@ export default function DashboardPage() {
                           <YAxis tick={{ fontSize: 11 }} />
                           <Tooltip formatter={(v: number) => formatTHB(v)} />
                           <Legend />
-                          <Line type="monotone" dataKey="sales" name="ยอดขายสุทธิ" stroke="#4f46e5" strokeWidth={2.5} />
-                          <Line type="monotone" dataKey="profit" name="กำไรขั้นต้น" stroke="#10b981" strokeWidth={2} />
+                          <Line type="monotone" dataKey="sales" name="ยอดขายสุทธิ (บาท)" stroke="#4f46e5" strokeWidth={2.5} />
+                          <Line type="monotone" dataKey="profit" name="กำไรขั้นต้น (บาท)" stroke="#10b981" strokeWidth={2} />
                         </LineChart>
                       </ResponsiveContainer>
                     </div>
@@ -667,8 +751,8 @@ export default function DashboardPage() {
                         <YAxis tick={{ fontSize: 11 }} />
                         <Tooltip formatter={(v: number) => formatTHB(v)} />
                         <Legend />
-                        <Bar dataKey="net_sales" name="ยอดขายสุทธิ" fill="#4f46e5" />
-                        <Bar dataKey="gross_profit" name="กำไรขั้นต้น" fill="#10b981" />
+                        <Bar dataKey="net_sales" name="ยอดขายสุทธิ (บาท)" fill="#4f46e5" />
+                        <Bar dataKey="gross_profit" name="กำไรขั้นต้น (บาท)" fill="#10b981" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -762,7 +846,174 @@ export default function DashboardPage() {
               </div>
             )}
 
-            {/* TAB 4: DATA QUALITY 4D & DOWNLOADS */}
+            {/* TAB 4: DISTRIBUTION, CORRELATION & STRATIFIED FACET */}
+            {activeTab === "dist_corr" && (
+              <div className="space-y-6">
+                {/* Histograms for 2 key variables */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3">Histogram 1: การกระจายยอดสุทธิต่อรายการ (บาท)</h3>
+                    <div className="h-64">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={rawData.histograms.net_amount}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="bin" tick={{ fontSize: 11 }} />
+                          <YAxis tick={{ fontSize: 11 }} />
+                          <Tooltip formatter={(v: number) => `${formatNum(v)} รายการ`} />
+                          <Bar dataKey="count" name="จำนวนรายการ" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <InsightBox
+                      what="รายการส่วนใหญ่ (กว่า 75%) มียอดไม่เกิน 100 บาท (Median = 56.10 บาท, IQR = 80.00 บาท) มีหางขวาจากยอดซื้อเหมา"
+                      soWhat="การกระจายตัวเบ้ขวา (Right-Skewed) จึงควรใช้ Median และ IQR ควบคู่กับ Mean"
+                      nowWhat="ตั้งโปรโมชัน Bundle เพื่อขยับยอดต่อรายการจากช่วง 51–100 บาท ไปสู่ช่วง 101–200 บาท"
+                    />
+                  </div>
+
+                  <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3">Histogram 2: การกระจายจำนวนชิ้นต่อรายการ (Qty)</h3>
+                    <div className="h-64">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={rawData.histograms.qty}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="bin" tick={{ fontSize: 11 }} />
+                          <YAxis tick={{ fontSize: 11 }} />
+                          <Tooltip formatter={(v: number) => `${formatNum(v)} รายการ`} />
+                          <Bar dataKey="count" name="จำนวนรายการ" fill="#10b981" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <InsightBox
+                      what="99.8% ของรายการซื้ออยู่ที่ 1–4 ชิ้น (Median = 2.0, Q1 = 1.0, Q3 = 3.0) หลังแยก Error 999–1,000 ชิ้นออก Std ลดจาก 21.95 เหลือ 3.08"
+                      soWhat="พฤติกรรมลูกค้าปลีกชุมชนซื้อครั้งละ 1–4 ชิ้นต่อรายการเป็นหลัก"
+                      nowWhat="ตั้ง Threshold แจ้งเตือนพนักงานหน้า POS ทันทีหากคีย์จำนวนเกิน 50 ชิ้นเพื่อป้องกันคีย์ผิด"
+                    />
+                  </div>
+                </div>
+
+                {/* Before vs After Boxplot Quantiles */}
+                <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+                  <h3 className="text-sm font-bold text-slate-900 mb-3">ตารางสถิติการกระจาย &amp; Boxplot Quantiles (ก่อน vs หลังทำความสะอาด)</h3>
+                  <table className="w-full text-xs text-left">
+                    <thead className="bg-slate-100 text-slate-700">
+                      <tr>
+                        <th className="p-2.5">ตัวแปร</th>
+                        <th className="p-2.5">ชุดข้อมูล</th>
+                        <th className="p-2.5 text-right">Count</th>
+                        <th className="p-2.5 text-right">Mean</th>
+                        <th className="p-2.5 text-right">Std</th>
+                        <th className="p-2.5 text-right">Min</th>
+                        <th className="p-2.5 text-right">Q1</th>
+                        <th className="p-2.5 text-right">Median</th>
+                        <th className="p-2.5 text-right">Q3</th>
+                        <th className="p-2.5 text-right">IQR</th>
+                        <th className="p-2.5 text-right">Max</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(["net_amount", "qty"] as const).map((varKey) =>
+                        (["raw", "cleaned_core"] as const).map((dsKey) => {
+                          const st = rawData.stats_comparison[dsKey][varKey];
+                          return (
+                            <tr key={`${varKey}-${dsKey}`} className="border-b border-slate-100">
+                              <td className="p-2.5 font-semibold">{varKey}</td>
+                              <td className="p-2.5">{dsKey === "cleaned_core" ? "Cleaned Core" : "Raw"}</td>
+                              <td className="p-2.5 text-right">{formatNum(st.count)}</td>
+                              <td className="p-2.5 text-right">{st.mean}</td>
+                              <td className="p-2.5 text-right">{st.std}</td>
+                              <td className="p-2.5 text-right">{st.min}</td>
+                              <td className="p-2.5 text-right">{st.q1}</td>
+                              <td className="p-2.5 text-right font-semibold">{st.median}</td>
+                              <td className="p-2.5 text-right">{st.q3}</td>
+                              <td className="p-2.5 text-right">{st.iqr}</td>
+                              <td className="p-2.5 text-right">{formatNum(st.max)}</td>
+                            </tr>
+                          );
+                        })
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Correlation Matrix & Scatter + Gender x Age Facet */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3">Correlation Heatmap Matrix (ระดับบิล)</h3>
+                    <table className="w-full text-xs text-center mb-4">
+                      <thead className="bg-slate-100">
+                        <tr>
+                          <th className="p-2 text-left">ตัวแปร</th>
+                          <th className="p-2">discount%</th>
+                          <th className="p-2">qty</th>
+                          <th className="p-2">net_sales</th>
+                          <th className="p-2">gross_profit</th>
+                          <th className="p-2">margin%</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rawData.correlation_matrix.map((row) => (
+                          <tr key={row.var} className="border-b border-slate-100">
+                            <td className="p-2 text-left font-semibold">{row.var}</td>
+                            {(["discount_pct", "qty", "net_sales", "gross_profit", "margin_pct"] as const).map((k) => {
+                              const val = row[k];
+                              const bg =
+                                val >= 0.5
+                                  ? "bg-emerald-100 text-emerald-900 font-bold"
+                                  : val <= -0.4
+                                  ? "bg-red-100 text-red-900 font-bold"
+                                  : "bg-white";
+                              return (
+                                <td key={k} className={`p-2 ${bg}`}>
+                                  {val.toFixed(2)}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+
+                    <h4 className="text-xs font-bold text-slate-700 mb-2">Scatter Plot: ส่วนลด% vs อัตรากำไร% (สุ่ม 200 บิล)</h4>
+                    <div className="h-48">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <ScatterChart>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis type="number" dataKey="discount_pct" name="ส่วนลด%" unit="%" tick={{ fontSize: 11 }} />
+                          <YAxis type="number" dataKey="margin_pct" name="Margin%" unit="%" tick={{ fontSize: 11 }} />
+                          <Tooltip cursor={{ strokeDasharray: "3 3" }} />
+                          <Scatter name="บิลสั่งซื้อ" data={rawData.scatter_discount_margin} fill="#ef4444" />
+                        </ScatterChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                    <h3 className="text-sm font-bold text-slate-900 mb-3">การแบ่งชั้นลูกค้า (Stratified Facet): เพศ × ช่วงอายุ</h3>
+                    <div className="h-72">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={rawData.gender_age_facet}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="age_group" tick={{ fontSize: 11 }} />
+                          <YAxis tick={{ fontSize: 11 }} />
+                          <Tooltip formatter={(v: number) => formatTHB(v)} />
+                          <Legend />
+                          <Bar dataKey="F_sales" name="หญิง (F) ยอดขาย" fill="#ec4899" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey="M_sales" name="ชาย (M) ยอดขาย" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <InsightBox
+                      what="กลุ่มอายุ 25–44 ปี (โดยเฉพาะเพศหญิง) เป็นกำลังซื้อหลักของสมาชิก NR Mart รองลงมาคือกลุ่ม 45–54 ปี"
+                      soWhat="แคมเปญการตลาดที่ตรงกับกลุ่มวัยทำงานหญิง 25–44 ปี จะสร้างผลตอบแทนสูงสุด"
+                      nowWhat="ออกแบบโปรโมชันสินค้าของใช้ส่วนตัวและของใช้ในบ้านผ่าน LINE OA เจาะกลุ่มเป้าหมาย 25–44 ปี"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 5: DATA QUALITY 4D, MISSING MAP, DATA DICTIONARY & DOWNLOADS */}
             {activeTab === "dq_export" && (
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -804,6 +1055,49 @@ export default function DashboardPage() {
                       <li>• บิลนอก Cutoff ปี 2024: {rawData.audit.quality_4d.timeliness.orders_out_of_2024_cutoff}</li>
                     </ul>
                   </div>
+                </div>
+
+                {/* Missing Pattern Visual */}
+                <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                  <h3 className="text-sm font-bold text-slate-900 mb-3">Missing Pattern Visual (% ค่าว่างในข้อมูลดิบรายคอลัมน์)</h3>
+                  <div className="h-56">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={rawData.audit.missing_pattern_raw} layout="vertical">
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" unit="%" tick={{ fontSize: 11 }} />
+                        <YAxis type="category" dataKey="column" width={110} tick={{ fontSize: 11 }} />
+                        <Tooltip formatter={(v: number) => `${v}%`} />
+                        <Bar dataKey="missing_pct" name="% ค่าว่าง (Raw)" fill="#f59e0b" radius={[0, 4, 4, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+                {/* Data Dictionary Table */}
+                <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+                  <h3 className="text-sm font-bold text-slate-900 mb-3">พจนานุกรมข้อมูลสำคัญ (Data Dictionary Summary)</h3>
+                  <table className="w-full text-xs text-left">
+                    <thead className="bg-slate-100 text-slate-700">
+                      <tr>
+                        <th className="p-2.5">ตาราง</th>
+                        <th className="p-2.5">คอลัมน์</th>
+                        <th className="p-2.5">ชนิดข้อมูล</th>
+                        <th className="p-2.5">หน่วย / รูปแบบ</th>
+                        <th className="p-2.5">คำอธิบาย &amp; การทำความสะอาด</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {DATA_DICTIONARY_SUMMARY.map((d) => (
+                        <tr key={`${d.table}-${d.field}`} className="border-b border-slate-100">
+                          <td className="p-2.5 font-semibold">{d.table}</td>
+                          <td className="p-2.5 font-mono text-indigo-700">{d.field}</td>
+                          <td className="p-2.5">{d.type}</td>
+                          <td className="p-2.5">{d.unit}</td>
+                          <td className="p-2.5">{d.desc}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
 
                 <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">

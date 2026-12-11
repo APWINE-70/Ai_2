@@ -1,0 +1,101 @@
+﻿order_id,order_datetime,branch_code,customer_id,channel,payment_method,discount_pct,branch_code_raw,channel_raw,order_dt,is_datetime_be,is_out_of_cutoff,is_discount_unit_fixed,discount_pct_clean,is_orphan_branch,is_member,is_orphan_customer
+ORD102143,22/04/2567 20:38,B04,Non-Member,หน้าร้าน,เงินสด,0.05,B04,หน้าร้าน,2024-04-22 20:38:00,True,False,True,5.0,False,False,False
+ORD105341,21/10/2024 16:33,B01,C01338,หน้าร้าน,เงินสด,0.0,B01,หน้าร้าน,2024-10-21 16:33:00,False,False,False,0.0,False,True,False
+ORD101951,2024-04-14 20:42,B02,Non-Member,LINE,QR พร้อมเพย์,10.0,B02,LINE,2024-04-14 20:42:00,False,False,False,10.0,False,False,False
+ORD106787,27/12/2567 11:27,B01,Non-Member,LINE,เงินสด,0.0,B01,line,2024-12-27 11:27:00,True,False,False,0.0,False,False,False
+ORD101565,26/03/2567 17:40,B02,C00210,หน้าร้าน,QR พร้อมเพย์,0.0,B02,หน้าร้าน,2024-03-26 17:40:00,True,False,False,0.0,False,True,False
+ORD104948,2024-09-29 22:33,B02,C00045,หน้าร้าน,เงินสด,10.0,B02,Store,2024-09-29 22:33:00,False,False,False,10.0,False,True,False
+ORD105717,2024-11-09 19:59,B01,C09036,หน้าร้าน,QR พร้อมเพย์,10.0,B01,หน้าร้าน,2024-11-09 19:59:00,False,False,False,10.0,False,True,True
+ORD104867,2024-09-24 10:25,B04,Non-Member,Online,เงินสด,0.0,B04,Online,2024-09-24 10:25:00,False,False,False,0.0,False,False,False
+ORD102392,04/05/2567 20:29,B04,C00507,ไม่ระบุ,เงินสด,0.0,B04,,2024-05-04 20:29:00,True,False,False,0.0,False,True,False
+ORD105308,2024-10-19 14:06,B04,C01072,LINE,QR พร้อมเพย์,0.0,B04,Line OA,2024-10-19 14:06:00,False,False,False,0.0,False,True,False
+ORD102208,2024-04-25 11:25,B05,C01067,หน้าร้าน,QR พร้อมเพย์,0.0,B05,store,2024-04-25 11:25:00,False,False,False,0.0,False,True,False
+ORD105810,2024-11-13 18:48,B03,C00538,หน้าร้าน,เงินสด,0.0,B03,Store,2024-11-13 18:48:00,False,False,False,0.0,False,True,False
+ORD100977,22-Feb-2024 17:57,B05,Non-Member,หน้าร้าน,QR พร้อมเพย์,0.0,B05,Store,2024-02-22 17:57:00,False,False,False,0.0,False,False,False
+ORD104099,09/08/2024 14:28,B04,C01285,Online,เงินสด,0.0,B04,Online,2024-08-09 14:28:00,False,False,False,0.0,False,True,False
+ORD102715,22/05/2024 09:55,B05,C00895,หน้าร้าน,บัตรเครดิต,0.0,B05,store,2024-05-22 09:55:00,False,False,False,0.0,False,True,False
+ORD104623,2024-09-09 13:30,B05,C00446,หน้าร้าน,เงินสด,10.0,B05,หน้าร้าน,2024-09-09 13:30:00,False,False,False,10.0,False,True,False
+ORD103482,05/07/2567 07:55,B05,C00622,LINE,บัตรเครดิต,0.0,B05,LINE,2024-07-05 07:55:00,True,False,False,0.0,False,True,False
+ORD101468,21-Mar-2024 17:11,B05,C01414,LINE,บัตรเครดิต,5.0,B05,LINE,2024-03-21 17:11:00,False,False,False,5.0,False,True,False
+ORD105820,14/11/2024 19:02,B01,C01443,หน้าร้าน,QR พร้อมเพย์,10.0,B01,หน้าร้าน,2024-11-14 19:02:00,False,False,False,10.0,False,True,False
+ORD104744,17/09/2024 11:39,B04,C00930,ไม่ระบุ,QR พร้อมเพย์,10.0,B04,,2024-09-17 11:39:00,False,False,False,10.0,False,True,False
+ORD105615,2024-11-03 10:14,B01,C00960,LINE,QR พร้อมเพย์,0.0,B01,LINE,2024-11-03 10:14:00,False,False,False,0.0,False,True,False
+ORD105368,2024-10-22 18:25,B05,C00190,หน้าร้าน,QR พร้อมเพย์,0.0,B05,หน้าร้าน,2024-10-22 18:25:00,False,False,False,0.0,False,True,False
+ORD105884,17/11/2567 15:32,B01,C01033,หน้าร้าน,QR พร้อมเพย์,0.0,B01,Store,2024-11-17 15:32:00,True,False,False,0.0,False,True,False
+ORD105389,23/10/2024 11:05,B05,Non-Member,LINE,เงินสด,0.0,B05,LINE,2024-10-23 11:05:00,False,False,False,0.0,False,False,False
+ORD105340,2024-10-21 14:06,B01,C01258,LINE,QR พร้อมเพย์,0.0,B01,line,2024-10-21 14:06:00,False,False,False,0.0,False,True,False
+ORD100615,2024-02-02 16:28,B05,C01041,หน้าร้าน,เงินสด,0.0,B05,หน้าร้าน,2024-02-02 16:28:00,False,False,False,0.0,False,True,False
+ORD103381,2024-06-30 15:26,B04,C00881,Online,QR พร้อมเพย์,0.0,B04,Online,2024-06-30 15:26:00,False,False,False,0.0,False,True,False
+ORD106639,2024-12-21 08:23,B03,C00331,หน้าร้าน,เงินสด,15.0,B03,หน้าร้าน,2024-12-21 08:23:00,False,False,False,15.0,False,True,False
+ORD104275,2024-08-21 19:47,B05,C01380,หน้าร้าน,บัตรเครดิต,0.0,B05,store,2024-08-21 19:47:00,False,False,False,0.0,False,True,False
+ORD100606,2024-02-02 20:33,B02,C00780,หน้าร้าน,เงินสด,5.0,B02,store,2024-02-02 20:33:00,False,False,False,5.0,False,True,False
+ORD106535,2024-12-16 11:45,B05,Non-Member,Online,บัตรเครดิต,0.0,B05,Online,2024-12-16 11:45:00,False,False,False,0.0,False,False,False
+ORD102377,04/05/2567 07:54,B01,Non-Member,LINE,บัตรเครดิต,0.0,B01,LINE,2024-05-04 07:54:00,True,False,False,0.0,False,False,False
+ORD104448,01/09/2024 15:28,B01,Non-Member,หน้าร้าน,บัตรเครดิต,0.0,B01,หน้าร้าน,2024-09-01 15:28:00,False,False,False,0.0,False,False,False
+ORD104583,2024-09-08 17:06,B01,C01375,LINE,QR พร้อมเพย์,5.0,B01,LINE,2024-09-08 17:06:00,False,False,False,5.0,False,True,False
+ORD102865,2024-05-30 12:34,B02,C01492,หน้าร้าน,เงินสด,10.0,B02,หน้าร้าน,2024-05-30 12:34:00,False,False,False,10.0,False,True,False
+ORD105108,2024-10-08 09:06,B02,C01442,หน้าร้าน,บัตรเครดิต,0.0,B02,Store,2024-10-08 09:06:00,False,False,False,0.0,False,True,False
+ORD100122,2024-01-08 10:50,B01,C00743,หน้าร้าน,บัตรเครดิต,0.0,B01,หน้าร้าน,2024-01-08 10:50:00,False,False,False,0.0,False,True,False
+ORD105639,04/11/2567 20:06,B03,Non-Member,หน้าร้าน,บัตรเครดิต,15.0,B03,หน้าร้าน,2024-11-04 20:06:00,True,False,False,15.0,False,False,False
+ORD102753,2024-05-24 15:29,B04,C00375,LINE,บัตรเครดิต,0.0,B04,LINE,2024-05-24 15:29:00,False,False,False,0.0,False,True,False
+ORD103693,18/07/2567 12:33,B05,C00661,LINE,QR พร้อมเพย์,5.0,B05,LINE,2024-07-18 12:33:00,True,False,False,5.0,False,True,False
+ORD101617,2024-03-29 07:01,B02,C01405,หน้าร้าน,QR พร้อมเพย์,0.0,B02,หน้าร้าน,2024-03-29 07:01:00,False,False,False,0.0,False,True,False
+ORD106111,30/11/2567 09:23,B02,C00978,หน้าร้าน,เงินสด,0.0,B02,หน้าร้าน,2024-11-30 09:23:00,True,False,False,0.0,False,True,False
+ORD105440,2024-10-26 11:52,B03,C00831,หน้าร้าน,QR พร้อมเพย์,15.0,B03,หน้าร้าน,2024-10-26 11:52:00,False,False,False,15.0,False,True,False
+ORD104841,22/09/2567 14:12,B05,C01380,LINE,QR พร้อมเพย์,0.0,B05,LINE,2024-09-22 14:12:00,True,False,False,0.0,False,True,False
+ORD106391,2024-12-11 15:59,B04,C01153,หน้าร้าน,เงินสด,0.0,B04,Store,2024-12-11 15:59:00,False,False,False,0.0,False,True,False
+ORD104478,2024-09-02 14:19,B02,C01424,หน้าร้าน,QR พร้อมเพย์,0.0,B02,หน้าร้าน,2024-09-02 14:19:00,False,False,False,0.0,False,True,False
+ORD106093,2024-11-29 18:26,B03,C00825,หน้าร้าน,QR พร้อมเพย์,20.0,B03,หน้าร้าน,2024-11-29 18:26:00,False,False,False,20.0,False,True,False
+ORD100336,2024-01-20 17:43,B02,Non-Member,หน้าร้าน,QR พร้อมเพย์,0.0,B02,หน้าร้าน,2024-01-20 17:43:00,False,False,False,0.0,False,False,False
+ORD100228,2024-01-13 19:27,B04,C00729,หน้าร้าน,บัตรเครดิต,0.0,B04,หน้าร้าน,2024-01-13 19:27:00,False,False,False,0.0,False,True,False
+ORD100066,2024-01-05 18:30,B01,C00225,หน้าร้าน,QR พร้อมเพย์,5.0,B01,หน้าร้าน,2024-01-05 18:30:00,False,False,False,5.0,False,True,False
+ORD104783,2024-09-20 20:15,B01,C00931,LINE,เงินสด,0.0,B01,line,2024-09-20 20:15:00,False,False,False,0.0,False,True,False
+ORD103314,2024-06-27 12:53,B01,Non-Member,ไม่ระบุ,QR พร้อมเพย์,0.0,B01,,2024-06-27 12:53:00,False,False,False,0.0,False,False,False
+ORD106509,2024-12-15 13:51,B05,Non-Member,LINE,เงินสด,0.0,B05,Line OA,2024-12-15 13:51:00,False,False,False,0.0,False,False,False
+ORD105018,02/10/2024 21:39,B05,C00849,Online,เงินสด,0.0,B05,Online,2024-10-02 21:39:00,False,False,False,0.0,False,True,False
+ORD101680,01/04/2024 16:43,B04,C01184,หน้าร้าน,QR พร้อมเพย์,0.0,B04,หน้าร้าน,2024-04-01 16:43:00,False,False,False,0.0,False,True,False
+ORD104463,2024-09-01 15:29,B03,C00480,หน้าร้าน,QR พร้อมเพย์,20.0,B03,หน้าร้าน,2024-09-01 15:29:00,False,False,False,20.0,False,True,False
+ORD105418,25/10/2024 15:34,B01,C00305,Online,เงินสด,10.0,B01,Online,2024-10-25 15:34:00,False,False,False,10.0,False,True,False
+ORD106196,2024-12-04 15:44,B01,C00257,LINE,เงินสด,0.0,B01,LINE,2024-12-04 15:44:00,False,False,False,0.0,False,True,False
+ORD105411,2024-10-24 21:14,B04,C00375,หน้าร้าน,QR พร้อมเพย์,5.0,B04,store,2024-10-24 21:14:00,False,False,False,5.0,False,True,False
+ORD105904,2024-11-18 08:11,B01,Non-Member,LINE,บัตรเครดิต,0.0,B01,LINE,2024-11-18 08:11:00,False,False,False,0.0,False,False,False
+ORD104412,2024-08-30 13:57,B01,C00886,หน้าร้าน,บัตรเครดิต,10.0,B01,หน้าร้าน,2024-08-30 13:57:00,False,False,False,10.0,False,True,False
+ORD104993,2024-10-01 08:03,B02,Non-Member,Online,เงินสด,0.0,B02,ออนไลน์,2024-10-01 08:03:00,False,False,False,0.0,False,False,False
+ORD101654,2024-03-31 15:21,B04,Non-Member,หน้าร้าน,เงินสด,0.0,B04,store,2024-03-31 15:21:00,False,False,False,0.0,False,False,False
+ORD100776,2024-02-11 17:42,B03,C00487,LINE,QR พร้อมเพย์,15.0,B03,LINE,2024-02-11 17:42:00,False,False,False,15.0,False,True,False
+ORD106659,2024-12-22 22:25,B02,Non-Member,หน้าร้าน,เงินสด,5.0,B02,หน้าร้าน,2024-12-22 22:25:00,False,False,False,5.0,False,False,False
+ORD101117,2024-03-02 07:51,B01,C01177,หน้าร้าน,QR พร้อมเพย์,5.0,B01,หน้าร้าน,2024-03-02 07:51:00,False,False,False,5.0,False,True,False
+ORD100792,2024-02-12 11:49,B01,C00358,Online,QR พร้อมเพย์,0.0,B01,Online,2024-02-12 11:49:00,False,False,False,0.0,False,True,False
+ORD100100,2024-01-07 13:38,B01,C00218,หน้าร้าน,QR พร้อมเพย์,0.0,B01,หน้าร้าน,2024-01-07 13:38:00,False,False,False,0.0,False,True,False
+ORD106453,14/12/2567 22:58,B01,C00177,หน้าร้าน,QR พร้อมเพย์,0.0,B01,หน้าร้าน,2024-12-14 22:58:00,True,False,False,0.0,False,True,False
+ORD104520,04-Sep-2024 19:49,B04,C00558,หน้าร้าน,เงินสด,0.0,B04,หน้าร้าน,2024-09-04 19:49:00,False,False,False,0.0,False,True,False
+ORD103632,2024-07-15 16:53,B02,Non-Member,หน้าร้าน,เงินสด,0.0,B02,หน้าร้าน,2024-07-15 16:53:00,False,False,False,0.0,False,False,False
+ORD100795,2024-02-12 14:58,B02,Non-Member,หน้าร้าน,บัตรเครดิต,0.0,B02,หน้าร้าน,2024-02-12 14:58:00,False,False,False,0.0,False,False,False
+ORD100630,2024-02-03 13:02,B04,C01181,หน้าร้าน,QR พร้อมเพย์,0.0,B04,หน้าร้าน,2024-02-03 13:02:00,False,False,False,0.0,False,True,False
+ORD104446,31/08/2024 20:16,B05,C01346,LINE,QR พร้อมเพย์,10.0,B05,LINE,2024-08-31 20:16:00,False,False,False,10.0,False,True,False
+ORD106568,2024-12-18 16:19,B03,Non-Member,หน้าร้าน,เงินสด,20.0,B03,store,2024-12-18 16:19:00,False,False,False,20.0,False,False,False
+ORD102885,31/05/2567 10:26,B05,C00337,หน้าร้าน,QR พร้อมเพย์,0.1,B05,Store,2024-05-31 10:26:00,True,False,True,10.0,False,True,False
+ORD106236,2024-12-05 09:45,B02,Non-Member,หน้าร้าน,QR พร้อมเพย์,0.0,B02,หน้าร้าน,2024-12-05 09:45:00,False,False,False,0.0,False,False,False
+ORD105197,13/10/2567 16:06,B03,C00641,หน้าร้าน,QR พร้อมเพย์,0.0,B03,หน้าร้าน,2024-10-13 16:06:00,True,False,False,0.0,False,True,False
+ORD104285,22/08/2024 12:18,B03,C00689,หน้าร้าน,QR พร้อมเพย์,20.0,B03,หน้าร้าน,2024-08-22 12:18:00,False,False,False,20.0,False,True,False
+ORD100429,2024-01-24 10:24,B03,Non-Member,หน้าร้าน,QR พร้อมเพย์,10.0,B03,Store,2024-01-24 10:24:00,False,False,False,10.0,False,False,False
+ORD100089,2024-01-06 17:18,B04,Non-Member,หน้าร้าน,QR พร้อมเพย์,0.0,B04,หน้าร้าน,2024-01-06 17:18:00,False,False,False,0.0,False,False,False
+ORD105700,2024-11-08 22:06,B01,C00534,หน้าร้าน,เงินสด,0.0,B01,หน้าร้าน,2024-11-08 22:06:00,False,False,False,0.0,False,True,False
+ORD105148,2024-10-10 13:03,B03,C01485,หน้าร้าน,QR พร้อมเพย์,10.0,B03,หน้าร้าน,2024-10-10 13:03:00,False,False,False,10.0,False,True,False
+ORD101261,2024-03-10 12:23,B02,Non-Member,หน้าร้าน,QR พร้อมเพย์,0.0,B02,หน้าร้าน,2024-03-10 12:23:00,False,False,False,0.0,False,False,False
+ORD101957,2024-04-14 16:37,B02,C00511,หน้าร้าน,QR พร้อมเพย์,0.0,B02,หน้าร้าน,2024-04-14 16:37:00,False,False,False,0.0,False,True,False
+ORD103366,2024-06-30 13:42,B01,C00592,หน้าร้าน,เงินสด,0.0,B01,หน้าร้าน,2024-06-30 13:42:00,False,False,False,0.0,False,True,False
+ORD101466,21-Mar-2024 13:41,B04,C00921,หน้าร้าน,QR พร้อมเพย์,0.0,B04,หน้าร้าน,2024-03-21 13:41:00,False,False,False,0.0,False,True,False
+ORD103073,2024-06-12 08:30,B05,Non-Member,หน้าร้าน,QR พร้อมเพย์,0.0,B05,หน้าร้าน,2024-06-12 08:30:00,False,False,False,0.0,False,False,False
+ORD105728,2024-11-09 14:58,B03,C01443,หน้าร้าน,เงินสด,20.0,B03,หน้าร้าน,2024-11-09 14:58:00,False,False,False,20.0,False,True,False
+ORD105342,21/10/2567 14:32,B02,Non-Member,LINE,เงินสด,5.0,B02,LINE,2024-10-21 14:32:00,True,False,False,5.0,False,False,False
+ORD103773,2024-07-22 08:14,B04,C01234,หน้าร้าน,เงินสด,0.0,B04,หน้าร้าน,2024-07-22 08:14:00,False,False,False,0.0,False,True,False
+ORD100788,2024-02-12 16:11,B01,C01040,หน้าร้าน,QR พร้อมเพย์,10.0,B01,หน้าร้าน,2024-02-12 16:11:00,False,False,False,10.0,False,True,False
+ORD100751,2024-02-10 19:05,B01,C01136,Online,QR พร้อมเพย์,10.0,B01,ONLINE,2024-02-10 19:05:00,False,False,False,10.0,False,True,False
+ORD100019,2024-01-02 16:24,B02,C01248,หน้าร้าน,เงินสด,0.0,B02,หน้าร้าน,2024-01-02 16:24:00,False,False,False,0.0,False,True,False
+ORD102056,2024-04-19 14:55,B01,C00019,หน้าร้าน,บัตรเครดิต,5.0,B01,หน้าร้าน,2024-04-19 14:55:00,False,False,False,5.0,False,True,False
+ORD102018,17/04/2024 20:53,B01,C00978,Online,เงินสด,0.0,b01,Online,2024-04-17 20:53:00,False,False,False,0.0,False,True,False
+ORD105680,2024-11-07 08:59,B02,C00534,หน้าร้าน,เงินสด,0.0,B02,หน้าร้าน,2024-11-07 08:59:00,False,False,False,0.0,False,True,False
+ORD102807,26/05/2567 15:41,B05,Non-Member,หน้าร้าน,เงินสด,0.0,B05,หน้าร้าน,2024-05-26 15:41:00,True,False,False,0.0,False,False,False
+ORD100764,10/02/2567 19:05,B04,Non-Member,หน้าร้าน,QR พร้อมเพย์,0.0,B04,หน้าร้าน,2024-02-10 19:05:00,True,False,False,0.0,False,False,False
+ORD103285,2024-06-25 20:49,B02,Non-Member,หน้าร้าน,QR พร้อมเพย์,10.0,B02,store,2024-06-25 20:49:00,False,False,False,10.0,False,False,False

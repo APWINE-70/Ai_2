@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:45:36.631801",
+  "generated_at": "2026-12-11T00:04:21.704535",
   "tables": {
     "branches": {
       "raw_rows": 5,
@@ -85,5 +85,42 @@
       "customers_buddhist_era_birthdates_converted": 301,
       "orders_out_of_2024_cutoff": 15
     }
-  }
+  },
+  "missing_pattern_raw": [
+    {
+      "table": "orders",
+      "column": "customer_id",
+      "missing_count": 2384,
+      "total_rows": 6989,
+      "missing_pct": 34.11
+    },
+    {
+      "table": "customers",
+      "column": "gender",
+      "missing_count": 90,
+      "total_rows": 1520,
+      "missing_pct": 5.92
+    },
+    {
+      "table": "products",
+      "column": "cost_price",
+      "missing_count": 2,
+      "total_rows": 62,
+      "missing_pct": 3.23
+    },
+    {
+      "table": "orders",
+      "column": "channel",
+      "missing_count": 210,
+      "total_rows": 6989,
+      "missing_pct": 3.0
+    },
+    {
+      "table": "order_items",
+      "column": "unit_price",
+      "missing_count": 422,
+      "total_rows": 21052,
+      "missing_pct": 2.0
+    }
+  ]
 }
