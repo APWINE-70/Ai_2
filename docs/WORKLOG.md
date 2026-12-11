@@ -23,3 +23,6 @@
 - สร้าง `deliverables/infographic.html` → `deliverables/infographic.pdf` (1 หน้า)
 - สร้าง `deliverables/slides.html` → `deliverables/slides.pdf` (7 สไลด์ 16:9)
 - บันทึกบทพูด 10 นาทีและ Q&A ใน `docs/presentation_script_qa.md`
+
+### Step 7: ถอดความเกณฑ์กติกา `ปวช. AI.pdf` (15 หน้า) เป็น `.md`
+- อ่านและถอดความ `C:\adisak\ปวช. AI.pdf` ทั้ง 15 หน้า (ข้อ 1–6 และ Rubric Score Table 3.5.1–3.5.8) ลงใน `docs/ปวช._AI.md` ครบถ้วนตรงตามต้นฉบับ
