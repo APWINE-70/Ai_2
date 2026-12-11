@@ -39,3 +39,8 @@
 - **Inspector URL:** https://vercel.com/nrt6/out/8X994CribwTuaKPPTzuUbMEj92ec
 - **บัญชีทดสอบบนเว็บ:** `judge@nrmart.th` / `nrmart2024` (มีปุ่ม 1-Click Auto-Fill)
 - **หมายเหตุ:** โปรเจกต์เปิด `vercel_authentication` อยู่ — หากต้องการให้กรรมการเข้าได้โดยไม่ต้องล็อกอินบัญชี Vercel ให้ปิดได้ที่ `Project Settings → Deployment Protection`
+
+### Step 10: ตั้งค่า Vercel Agent Setup (`get-started.md`)
+- **CLI:** Vercel CLI `67.0.0`, authenticated as `apwine-70`
+- **Guidance:** `vercel-plugin` (global/user scope)
+- **MCP:** Connected to `https://mcp.vercel.com` via `vercel-plugin/mcp_config.json` (`list_teams` ผ่าน — team `NRT` / `nrt6`)
